@@ -1,7 +1,7 @@
-# golens-mutant orchestration for the Arete UI (Makefile shortcut: mutant-ui).
-# mutant schedules per-file mutation steps in parallel sandboxes of the single
+# anvil orchestration for the Arete UI (Makefile shortcut: mutant-ui).
+# anvil schedules per-file mutation steps in parallel sandboxes of the single
 # ui package; mutation_test stays the engine, driven by a generated step XML.
-# Run from the repo root: mutant --config ui/scripts/mutant.yaml
+# Run from the repo root: anvil --config ui/scripts/mutant.yaml
 # The Makefile shortcut runs the test suite first (test-ui-clean); no coverage
 # file is generated, so mutation_test runs without -c line pruning.
 
@@ -64,7 +64,7 @@ mutation:
   tests_fallback: skip
   all_tests: "test"
   # Step 1 writes the one-file XML mutation_test needs; step 2 runs it.
-  # The inner flutter test timeout (1700s) stays under the outer mutant timeout.
+  # The inner flutter test timeout (1700s) stays under the outer anvil timeout.
   commands:
     - 'printf ''%s'' ''<?xml version="1.0" encoding="UTF-8"?><mutations version="1.2"><files><file>{abs_file}</file></files><exclude><file>lib/**.g.dart</file><file>lib/**.freezed.dart</file><file>lib/**.mocks.dart</file></exclude><commands><command group="test" expected-return="0" timeout="1700">flutter test -r failures-only -j 10 {tests}</command></commands><threshold failure="0"/></mutations>'' > "{target_dir}/step.xml"'
     - '"$HOME/.pub-cache/bin/mutation_test" -b -f none "{target_dir}/step.xml"'

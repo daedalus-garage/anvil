@@ -1,4 +1,4 @@
-# golens-mutant — mutation test orchestrator configuration
+# anvil — mutation test orchestrator configuration
 #
 # Every command the orchestrator executes comes from this file; the CLI is
 # agnostic to the underlying mutation engine. Macros available in command
@@ -131,8 +131,8 @@ reports:
   storage: json
 
   # SQLite database path when storage: sqlite (default
-  # ~/.config/golens-mutant/mutant.db).
-  # sqlite_path: /tmp/mutant.db
+  # ~/.config/anvil/anvil.db).
+  # sqlite_path: /tmp/anvil.db
 
   # Stream every command's combined stdout/stderr live to the terminal
   # while tests run, prefixed per file, in addition to the buffered

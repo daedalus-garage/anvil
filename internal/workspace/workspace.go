@@ -20,11 +20,11 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/GoLens-Project/golens-mutant/internal/config"
-	"github.com/GoLens-Project/golens-mutant/internal/discover"
+	"github.com/daedalus-garage/anvil/internal/config"
+	"github.com/daedalus-garage/anvil/internal/discover"
 )
 
-const preparedMarker = ".mutant-prepared"
+const preparedMarker = ".anvil-prepared"
 
 // Manager owns the sandbox cache keyed by package name.
 type Manager struct {
@@ -308,7 +308,7 @@ func copyFile(src, dst string) error {
 	if err != nil {
 		return err
 	}
-	tmp := dst + ".mutant-tmp"
+	tmp := dst + ".anvil-tmp"
 	out, err := os.OpenFile(tmp, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, info.Mode().Perm())
 	if err != nil {
 		return err

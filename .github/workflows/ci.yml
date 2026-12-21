@@ -145,8 +145,8 @@ jobs:
 
       - name: Generate example config
         run: |
-          go run ./cmd/mutant --generate-config-example config-example.yaml
-          go run ./cmd/mutant --config config-example.yaml --version
+          go run ./cmd/anvil --generate-config-example config-example.yaml
+          go run ./cmd/anvil --config config-example.yaml --version
 
       - name: Run orchestrator on toy workspace
         run: |
@@ -167,5 +167,5 @@ jobs:
           workspace:
             bootstrap: ""
           EOF
-          go run ./cmd/mutant --config smoke-config.yaml
+          go run ./cmd/anvil --config smoke-config.yaml
           grep -q '"killed"' reports/resume-state.json

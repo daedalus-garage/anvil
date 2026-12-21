@@ -1,4 +1,4 @@
-module github.com/GoLens-Project/golens-mutant
+module github.com/daedalus-garage/anvil
 
 go 1.26.5
 

@@ -1,9 +1,9 @@
-# golens-mutant
+# anvil
 
-[![ci](https://github.com/GoLens-Project/golens-mutant/actions/workflows/ci.yml/badge.svg)](https://github.com/GoLens-Project/golens-mutant/actions/workflows/ci.yml)
-[![coverage](https://raw.githubusercontent.com/GoLens-Project/golens-mutant/coverage/coverage.svg)](https://github.com/GoLens-Project/golens-mutant/actions/workflows/ci.yml)
+[![ci](https://github.com/daedalus-garage/anvil/actions/workflows/ci.yml/badge.svg)](https://github.com/daedalus-garage/anvil/actions/workflows/ci.yml)
+[![coverage](https://raw.githubusercontent.com/daedalus-garage/anvil/coverage/coverage.svg)](https://github.com/daedalus-garage/anvil/actions/workflows/ci.yml)
 
-`mutant` is a Go CLI that orchestrates mutation testing — or any
+`anvil` is a Go CLI that orchestrates mutation testing — or any
 file-mutation-based test runner — across a workspace of libs and
 packages. It is completely agnostic to the underlying tool: every command
 it executes is defined as a template in a YAML config file.
@@ -16,26 +16,26 @@ interrupted session exactly where it stopped.
 ## Install
 
 ```sh
-go install github.com/GoLens-Project/golens-mutant/cmd/mutant@latest
+go install github.com/daedalus-garage/anvil/cmd/anvil@latest
 ```
 
 Prebuilt binaries for linux/darwin/windows (amd64 + arm64) are attached
-to each [release](https://github.com/GoLens-Project/golens-mutant/releases).
+to each [release](https://github.com/daedalus-garage/anvil/releases).
 
 ## Quick start
 
 ```sh
 # 1. Generate a fully documented example config
-mutant --generate-config-example config.yaml
+anvil --generate-config-example config.yaml
 
 # 2. Edit it: point target_roots at your workspace, wire your mutation
 #    tool into mutation.commands, map files to their tests.
 
 # 3. Preview what would run — no sandboxes, no commands, nothing written
-mutant --config config.yaml --dry-run
+anvil --config config.yaml --dry-run
 
 # 4. Run
-mutant --config config.yaml
+anvil --config config.yaml
 ```
 
 The run prints a progress bar on stderr, a per-file log line — timestamp,
@@ -73,7 +73,7 @@ Mutation run finished in 4m12s
 for a new config, before any sandbox is built or command executed:
 
 ```sh
-mutant --config config.yaml --dry-run
+anvil --config config.yaml --dry-run
 ```
 
 ```
@@ -179,8 +179,8 @@ completed file; re-running the same config skips everything already
 recorded:
 
 ```sh
-mutant --config config.yaml   # interrupted…
-mutant --config config.yaml   # …picks up where it stopped
+anvil --config config.yaml   # interrupted…
+anvil --config config.yaml   # …picks up where it stopped
 ```
 
 Disable with `resume: {enabled: false}`.
@@ -191,7 +191,7 @@ Disable with `resume: {enabled: false}`.
 no report or resume records — for ad-hoc runs without touching the config:
 
 ```sh
-mutant --config config.yaml --exempt 'libs/generated/**' --exempt packages/legacy_proto
+anvil --config config.yaml --exempt 'libs/generated/**' --exempt packages/legacy_proto
 ```
 
 Patterns are globs matched against package names (`libs/core`,
@@ -207,8 +207,8 @@ no package prints a warning — usually a typo.
 one quick package or a single stubborn file:
 
 ```sh
-mutant --config config.yaml --package libs/core
-mutant --config config.yaml --file 'libs/core/lib/api/client.dart'
+anvil --config config.yaml --package libs/core
+anvil --config config.yaml --file 'libs/core/lib/api/client.dart'
 ```
 
 Both use the same glob syntax as `--exempt`, matched against package
@@ -226,7 +226,7 @@ make cover       # coverage with a per-function report (coverage.txt)
 make cover-html  # coverage as an HTML report in the browser
 make ci          # fmt-check + vet + test, the same checks CI runs
 make smoke       # build the CLI and run it against a toy workspace
-make install     # go install ./cmd/mutant into GOBIN
+make install     # go install ./cmd/anvil into GOBIN
 ```
 
 Releases are automated and driven by **branch names**: PR branches must
@@ -236,6 +236,6 @@ workflow reads the labels of every merged PR (highest wins), tags, and
 publishes on every push to `master`. Direct pushes fall back to
 conventional commit subjects (`fix:`, `feat:`, `feat!:` /
 `BREAKING CHANGE`). Each release also commits the new version into
-`internal/version/VERSION`, which the binary embeds — so `mutant
+`internal/version/VERSION`, which the binary embeds — so `anvil
 --version` reports the true release even for `go install` builds, which
 run without ldflags stamping.

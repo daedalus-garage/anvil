@@ -1,4 +1,4 @@
-// Package version reports the release a mutant build was cut from. The
+// Package version reports the release an anvil build was cut from. The
 // committed VERSION file is maintained by the release workflow — written
 // and committed as part of the version bump — so every build path knows
 // the true version, including `go install …@<tag>` builds where no

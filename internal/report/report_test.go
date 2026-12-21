@@ -102,7 +102,7 @@ func TestRender(t *testing.T) {
 
 func TestSQLiteStoreRoundTrip(t *testing.T) {
 	dir := t.TempDir()
-	s, err := NewSQLiteStore(filepath.Join(dir, "mutant.db"), filepath.Join(dir, "logs"))
+	s, err := NewSQLiteStore(filepath.Join(dir, "anvil.db"), filepath.Join(dir, "logs"))
 	if err != nil {
 		t.Skipf("sqlite unavailable in this environment: %v", err)
 	}
@@ -271,11 +271,11 @@ func TestSQLiteStoreErrorsAndLog(t *testing.T) {
 	if err := os.WriteFile(f, nil, 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := NewSQLiteStore(filepath.Join(f, "sub", "mutant.db"), t.TempDir()); err == nil {
+	if _, err := NewSQLiteStore(filepath.Join(f, "sub", "anvil.db"), t.TempDir()); err == nil {
 		t.Error("NewSQLiteStore under a file path unexpectedly succeeded")
 	}
 	// Logs directory under a file path: the logs MkdirAll must fail.
-	if _, err := NewSQLiteStore(filepath.Join(t.TempDir(), "mutant.db"), filepath.Join(f, "logs")); err == nil {
+	if _, err := NewSQLiteStore(filepath.Join(t.TempDir(), "anvil.db"), filepath.Join(f, "logs")); err == nil {
 		t.Error("NewSQLiteStore with unwritable logs dir unexpectedly succeeded")
 	}
 	// Database path that is a directory: schema creation must fail.
@@ -284,7 +284,7 @@ func TestSQLiteStoreErrorsAndLog(t *testing.T) {
 	}
 
 	dir := t.TempDir()
-	s, err := NewSQLiteStore(filepath.Join(dir, "mutant.db"), filepath.Join(dir, "logs"))
+	s, err := NewSQLiteStore(filepath.Join(dir, "anvil.db"), filepath.Join(dir, "logs"))
 	if err != nil {
 		t.Skipf("sqlite unavailable in this environment: %v", err)
 	}
@@ -341,7 +341,7 @@ func TestReadResumeSideEffectFree(t *testing.T) {
 
 	t.Run("sqlite present", func(t *testing.T) {
 		dir := t.TempDir()
-		db := filepath.Join(dir, "mutant.db")
+		db := filepath.Join(dir, "anvil.db")
 		s, err := NewSQLiteStore(db, filepath.Join(dir, "logs"))
 		if err != nil {
 			t.Skipf("sqlite unavailable: %v", err)
@@ -389,7 +389,7 @@ func TestReadResumeSideEffectFree(t *testing.T) {
 
 	t.Run("sqlite hot wal", func(t *testing.T) {
 		dir := t.TempDir()
-		db := filepath.Join(dir, "mutant.db")
+		db := filepath.Join(dir, "anvil.db")
 		s, err := NewSQLiteStore(db, filepath.Join(dir, "logs"))
 		if err != nil {
 			t.Skipf("sqlite unavailable: %v", err)

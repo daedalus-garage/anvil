@@ -13,7 +13,7 @@ coverage.txt
 .gopath/
 .gomodcache/
 
-# local artifacts (root-anchored: must not match cmd/mutant/)
-/mutant
-/mutant.exe
+# local artifacts (root-anchored: must not match cmd/anvil/)
+/anvil
+/anvil.exe
 *.log

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/GoLens-Project/golens-mutant/internal/config"
+	"github.com/daedalus-garage/anvil/internal/config"
 )
 
 // tree builds:
