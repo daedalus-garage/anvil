@@ -87,12 +87,12 @@ func uriEscapePath(path string) string {
 // there), and reads the resume state from it. The original files are
 // never modified.
 func readSQLiteResumeFromCopy(path string) (map[string]map[string]string, error) {
-	tmp, err := os.MkdirTemp("", "mutant-resume-*")
+	tmp, err := os.MkdirTemp("", "anvil-resume-*")
 	if err != nil {
 		return nil, err
 	}
 	defer os.RemoveAll(tmp)
-	copied := filepath.Join(tmp, "mutant.db")
+	copied := filepath.Join(tmp, "anvil.db")
 	for _, suffix := range []string{"", "-wal", "-shm"} {
 		src := path + suffix
 		if _, err := os.Stat(src); os.IsNotExist(err) {

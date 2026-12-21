@@ -8,7 +8,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/GoLens-Project/golens-mutant/internal/scheduler"
+	"github.com/daedalus-garage/anvil/internal/scheduler"
 )
 
 // lockedWriter serializes every terminal write (progress bar, notices,

@@ -22,7 +22,7 @@ type SQLiteStore struct {
 }
 
 // NewSQLiteStore opens (creating if needed) the database at path. An empty
-// path falls back to the default ~/.config/golens-mutant location
+// path falls back to the default ~/.config/anvil location
 // (resolved by the caller via config).
 func NewSQLiteStore(path, logsDir string) (*SQLiteStore, error) {
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {

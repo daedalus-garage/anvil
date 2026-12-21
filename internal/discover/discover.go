@@ -12,7 +12,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/GoLens-Project/golens-mutant/internal/config"
+	"github.com/daedalus-garage/anvil/internal/config"
 )
 
 // File is one mutation candidate inside a package.

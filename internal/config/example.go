@@ -3,7 +3,7 @@ package config
 // Example is the fully annotated reference configuration, emitted by the
 // CLI's --generate-config-example flag (and mirrored in the repo's
 // config.yaml). Every field carries its default or a recommended value.
-const Example = `# golens-mutant — mutation test orchestrator configuration
+const Example = `# anvil — mutation test orchestrator configuration
 #
 # Every command the orchestrator executes comes from this file; the CLI is
 # agnostic to the underlying mutation engine. Macros available in command
@@ -136,8 +136,8 @@ reports:
   storage: json
 
   # SQLite database path when storage: sqlite (default
-  # ~/.config/golens-mutant/mutant.db).
-  # sqlite_path: /tmp/mutant.db
+  # ~/.config/anvil/anvil.db).
+  # sqlite_path: /tmp/anvil.db
 
   # Stream every command's combined stdout/stderr live to the terminal
   # while tests run, prefixed per file, in addition to the buffered

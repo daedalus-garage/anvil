@@ -1,4 +1,4 @@
-// Command mutant orchestrates mutation testing (or any file-mutation
+// Command anvil orchestrates mutation testing (or any file-mutation
 // based test runner) across a workspace of libs/packages, driven entirely
 // by a YAML config (D1).
 package main
@@ -15,24 +15,24 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/GoLens-Project/golens-mutant/internal/config"
-	"github.com/GoLens-Project/golens-mutant/internal/discover"
-	"github.com/GoLens-Project/golens-mutant/internal/monitor"
-	"github.com/GoLens-Project/golens-mutant/internal/report"
-	"github.com/GoLens-Project/golens-mutant/internal/scheduler"
-	"github.com/GoLens-Project/golens-mutant/internal/version"
-	"github.com/GoLens-Project/golens-mutant/internal/workspace"
+	"github.com/daedalus-garage/anvil/internal/config"
+	"github.com/daedalus-garage/anvil/internal/discover"
+	"github.com/daedalus-garage/anvil/internal/monitor"
+	"github.com/daedalus-garage/anvil/internal/report"
+	"github.com/daedalus-garage/anvil/internal/scheduler"
+	"github.com/daedalus-garage/anvil/internal/version"
+	"github.com/daedalus-garage/anvil/internal/workspace"
 )
 
 func main() {
 	if err := run(); err != nil {
-		fmt.Fprintln(os.Stderr, "mutant:", err)
+		fmt.Fprintln(os.Stderr, "anvil:", err)
 		os.Exit(1)
 	}
 }
 
 func run() error {
-	fs := flag.NewFlagSet("mutant", flag.ExitOnError)
+	fs := flag.NewFlagSet("anvil", flag.ExitOnError)
 	configPath := fs.String("config", "config.yaml", "path to the YAML configuration file")
 	genExample := fs.String("generate-config-example", "", "write a fully documented config example to this path and exit")
 	dryRun := fs.Bool("dry-run", false, "print the session plan (packages, test mappings, commands) without running anything")
@@ -50,7 +50,7 @@ func run() error {
 	}
 
 	if *showVersion {
-		fmt.Println("mutant", version.String())
+		fmt.Println("anvil", version.String())
 		return nil
 	}
 	if *genExample != "" {
@@ -76,7 +76,7 @@ func run() error {
 			cfg.Mutation.TargetRoots, cfg.Mutation.PackageMarker)
 	}
 	if unmatched := discover.MarkExempt(pkgs, exemptPatterns); len(unmatched) > 0 {
-		fmt.Fprintf(os.Stderr, "mutant: warning: --exempt pattern(s) matched no packages: %s\n",
+		fmt.Fprintf(os.Stderr, "anvil: warning: --exempt pattern(s) matched no packages: %s\n",
 			strings.Join(unmatched, ", "))
 	}
 

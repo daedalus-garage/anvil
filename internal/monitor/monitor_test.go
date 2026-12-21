@@ -15,7 +15,7 @@ import (
 	"github.com/shirou/gopsutil/v4/load"
 	"github.com/shirou/gopsutil/v4/mem"
 
-	"github.com/GoLens-Project/golens-mutant/internal/config"
+	"github.com/daedalus-garage/anvil/internal/config"
 )
 
 func testConfig(t *testing.T, body string) *config.Config {

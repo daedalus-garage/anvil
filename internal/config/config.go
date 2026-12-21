@@ -195,7 +195,7 @@ type ReportsConfig struct {
 	Storage string `yaml:"storage"`
 
 	// SQLitePath overrides the default SQLite location
-	// (~/.config/golens-mutant/mutant.db).
+	// (~/.config/anvil/anvil.db).
 	SQLitePath string `yaml:"sqlite_path"`
 
 	// ShowLogs live-streams each command's combined stdout/stderr to the
@@ -516,9 +516,9 @@ func (c *Config) SQLitePath() string {
 	}
 	home, err := os.UserHomeDir()
 	if err != nil {
-		return "golens-mutant.db"
+		return "anvil.db"
 	}
-	return filepath.Join(home, ".config", "golens-mutant", "mutant.db")
+	return filepath.Join(home, ".config", "anvil", "anvil.db")
 }
 
 // TestsFor resolves the {tests} selectors for a package-relative file

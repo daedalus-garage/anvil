@@ -42,19 +42,19 @@ ci: fmt-check vet test
 
 # Build the CLI and run it against a toy workspace.
 smoke:
-	$(GO) build -o /tmp/mutant-smoke ./cmd/mutant
+	$(GO) build -o /tmp/anvil-smoke ./cmd/anvil
 	@tmp=$$(mktemp -d); \
 	mkdir -p $$tmp/libs/demo/lib; \
 	echo "name: demo" > $$tmp/libs/demo/pubspec.yaml; \
 	echo "int a() => 1;" > $$tmp/libs/demo/lib/a.dart; \
 	printf 'mutation:\n  target_roots: [libs]\n  file_patterns: ["lib/**/*.dart"]\n  tests:\n    - pattern: "lib/**"\n      tests: [t]\n  commands: ["echo mutating {package}/{file} && exit 1"]\nresources:\n  spawn_cooldown: 0s\nworkspace:\n  bootstrap: ""\n' > $$tmp/smoke.yaml; \
-	cd $$tmp && /tmp/mutant-smoke --config smoke.yaml && \
+	cd $$tmp && /tmp/anvil-smoke --config smoke.yaml && \
 	grep -q '"killed"' reports/resume-state.json && \
 	echo "smoke: OK"; \
 	rm -rf $$tmp
 
 install:
-	$(GO) install ./cmd/mutant
+	$(GO) install ./cmd/anvil
 
 clean:
-	rm -f $(COVERAGE_FILE) /tmp/mutant-smoke
+	rm -f $(COVERAGE_FILE) /tmp/anvil-smoke

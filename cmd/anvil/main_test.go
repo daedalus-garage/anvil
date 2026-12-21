@@ -12,15 +12,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/GoLens-Project/golens-mutant/internal/config"
-	"github.com/GoLens-Project/golens-mutant/internal/scheduler"
+	"github.com/daedalus-garage/anvil/internal/config"
+	"github.com/daedalus-garage/anvil/internal/scheduler"
 )
 
 // withArgs temporarily replaces os.Args (run() parses them itself).
 func withArgs(t *testing.T, args ...string) {
 	t.Helper()
 	old := os.Args
-	os.Args = append([]string{"mutant"}, args...)
+	os.Args = append([]string{"anvil"}, args...)
 	t.Cleanup(func() { os.Args = old })
 }
 

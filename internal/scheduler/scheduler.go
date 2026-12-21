@@ -18,11 +18,11 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/GoLens-Project/golens-mutant/internal/config"
-	"github.com/GoLens-Project/golens-mutant/internal/discover"
-	"github.com/GoLens-Project/golens-mutant/internal/monitor"
-	"github.com/GoLens-Project/golens-mutant/internal/report"
-	"github.com/GoLens-Project/golens-mutant/internal/workspace"
+	"github.com/daedalus-garage/anvil/internal/config"
+	"github.com/daedalus-garage/anvil/internal/discover"
+	"github.com/daedalus-garage/anvil/internal/monitor"
+	"github.com/daedalus-garage/anvil/internal/report"
+	"github.com/daedalus-garage/anvil/internal/workspace"
 )
 
 // Options carries the scheduler's output hooks (progress bar, notices).

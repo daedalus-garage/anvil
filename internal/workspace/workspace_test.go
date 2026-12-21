@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/GoLens-Project/golens-mutant/internal/config"
-	"github.com/GoLens-Project/golens-mutant/internal/discover"
+	"github.com/daedalus-garage/anvil/internal/config"
+	"github.com/daedalus-garage/anvil/internal/discover"
 )
 
 // fixture builds a source tree and its config:
@@ -383,7 +383,7 @@ func TestCopyFileFromDirectoryFails(t *testing.T) {
 	if err := copyFile(dir, filepath.Join(dir, "out")); err == nil {
 		t.Error("copyFile from a directory unexpectedly succeeded")
 	}
-	if _, err := os.Stat(filepath.Join(dir, "out.mutant-tmp")); !os.IsNotExist(err) {
+	if _, err := os.Stat(filepath.Join(dir, "out.anvil-tmp")); !os.IsNotExist(err) {
 		t.Error("temp file left behind after failed copy")
 	}
 }

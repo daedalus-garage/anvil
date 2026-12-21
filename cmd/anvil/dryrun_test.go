@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/GoLens-Project/golens-mutant/internal/config"
-	"github.com/GoLens-Project/golens-mutant/internal/discover"
-	"github.com/GoLens-Project/golens-mutant/internal/report"
-	"github.com/GoLens-Project/golens-mutant/internal/workspace"
+	"github.com/daedalus-garage/anvil/internal/config"
+	"github.com/daedalus-garage/anvil/internal/discover"
+	"github.com/daedalus-garage/anvil/internal/report"
+	"github.com/daedalus-garage/anvil/internal/workspace"
 )
 
 // dryFixture builds a two-package workspace — core: one mapped file and
@@ -181,7 +181,7 @@ func TestDryRunWritesNothing(t *testing.T) {
 
 	t.Run("sqlite backend", func(t *testing.T) {
 		dir, load := dryFixture(t)
-		db := filepath.Join(dir, "mutant.db")
+		db := filepath.Join(dir, "anvil.db")
 		withArgs(t, "--config", load(`
 reports:
   storage: sqlite
@@ -201,7 +201,7 @@ reports:
 
 func TestDryRunOverSeededSQLite(t *testing.T) {
 	dir, load := dryFixture(t)
-	db := filepath.Join(dir, "mutant.db")
+	db := filepath.Join(dir, "anvil.db")
 	cfgPath := load(`
 reports:
   storage: sqlite

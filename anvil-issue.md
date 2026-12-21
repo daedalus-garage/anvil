@@ -1,14 +1,14 @@
-# mutant: killed steps leak mutated files into the shared sandbox
+# anvil: killed steps leak mutated files into the shared sandbox
 
 Component: scheduling/kill path and sandbox restore
-Version observed: mutant dev (2026-09-11 run)
+Version observed: anvil dev (2026-09-11 run)
 Impact: 230 of 311 file results misclassified as build_error in a single session
 
 ## Summary
 
 When a step is killed on timeout, mutation_test (and any engine that mutates
 source files in place and restores them only on normal exit) never restores
-its target file. The mutant stays in the package sandbox. mutant's
+its target file. The mutant stays in the package sandbox. anvil's
 restore-before-run only restores the file the CURRENT step targets, so a
 mutant leaked into any other file poisons every later step in that package:
 their unmodified-code sanity run fails to compile, and they get classified
@@ -48,7 +48,7 @@ Evidence available in the Arete repo under reports/:
 ## Root cause analysis
 
 - The engine cannot clean up after SIGKILL; only the orchestrator can.
-- mutant treats the sandbox as clean after a kill because restoration is
+- anvil treats the sandbox as clean after a kill because restoration is
   scoped to the next step's target file only.
 - The fixed per-command timeout (30m) made kills routine rather than
   exceptional: 13 of 14 timeouts were large files (40-211 mutations at
